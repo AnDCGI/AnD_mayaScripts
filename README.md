@@ -26,7 +26,7 @@ sense in another environment.
 
 ### 🔹 Auto-load Installation
 Download from the release page:  
-👉 [Download Release v1.0.1](https://github.com/AnDCGI/AnD_mayaScripts/releases/tag/v1.0.1)
+👉 [Download Release v1.1.0](https://github.com/AnDCGI/AnD_mayaScripts/releases/tag/v1.1.0)
 
 ### 🔹 Drag & Drop Installation
 Works on any system and with any user name.
