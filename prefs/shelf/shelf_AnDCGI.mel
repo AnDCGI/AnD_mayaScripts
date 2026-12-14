@@ -500,12 +500,12 @@ global proc shelf_AnDCGI () {
         -manage 1
         -visible 1
         -preventOverride 0
-        -annotation "Clean Unknown Plugins" 
+        -annotation "Super Clean File" 
         -enableBackground 0
         -backgroundColor 0 0 0 
         -highlightColor 0.321569 0.521569 0.65098 
         -align "center" 
-        -label "CUP" 
+        -label "Super Clean" 
         -labelOffset 0
         -rotation 0
         -flipX 0
@@ -519,7 +519,7 @@ global proc shelf_AnDCGI () {
         -style "iconOnly" 
         -marginWidth 0
         -marginHeight 1
-        -command "import importlib\nimport cleanUnknwonPlugins\nimportlib.reload(cleanUnknwonPlugins)" 
+        -command "import importlib\nimport superClean\nimportlib.reload(superClean)" 
         -sourceType "python" 
         -commandRepeatable 1
         -flat 1

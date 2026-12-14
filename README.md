@@ -28,6 +28,31 @@ sense in another environment.
 Download from the release page:  
 👉 [Download Release v1.0.1](https://github.com/AnDCGI/AnD_mayaScripts/releases/tag/v1.0.1)
 
+### 🔹 Drag & Drop Installation
+Works on any system and with any user name.
+
+1. Download or clone this repository and put the `AnD_mayaScripts` folder
+   somewhere it can stay.
+2. Drag `install.mel` from that folder onto the Maya viewport.
+
+The installer writes `Documents/maya/modules/andCGIScripts.mod`, which points
+at the folder, and loads the `AnDCGI` shelf right away. Every Maya version from
+then on loads the shelf and tools at startup. If you move the folder later, drop
+`install.mel` again.
+
+If the installer reports other `andCGIScripts.mod` files, for example in
+`C:/Program Files/Autodesk/Maya<version>/modules`, delete the ones that are old
+copies. Maya may load those instead.
+
+### 🔹 Module Path Installation
+The `andCGIScripts.mod` in the repository uses relative paths. Instead of
+running the installer, you can add the repository folder to Maya's module path,
+for example in `Documents/maya/<version>/Maya.env`:
+
+```text
+MAYA_MODULE_PATH=C:/path/to/AnD_mayaScripts
+```
+
 ### 🔹 Manual Installation
 Follow the steps below.
 
@@ -99,6 +124,7 @@ Use `config.sample.json` as a starting point. Environment variables with the
 | Channel Copy/Paste | `scripts/py-scripts/channelCopyPaste/hfCopyPaste.py` | Copies highlighted channel box values and pastes them onto selected objects. |
 | Clean Namespace | `scripts/py-scripts/cleanNameSpace/cleanNameSpace.py` | Merges non-default namespaces back to root. |
 | Clean Unknown Plugins | `scripts/py-scripts/cleanUnknwonPlugins/cleanUnknwonPlugins.py` | Removes unknown nodes, unknown plugins, and `_UNKNOWN_REF_NODE_`. |
+| Super Clean | `scripts/py-scripts/mayaFileSanitize/superClean.py` | One window to clean a scene: name spaces, unknown plugins, reference import, Arnold AOVs (disable/delete), display and render layers, materials, textures, utilities, lights, unused nodes, empty transforms, and a basic shader. Uses the Clean Namespace, Clean Unknown Plugins, and Arnold AOV scripts above. Only name spaces and unknown plugins are on by default; the other options ask first, and a run undoes in one step. |
 | Dynamics Quick Selection Set | `scripts/py-scripts/dynamicsQuickSelectionSet/dynamicsQuickSelectionSet.py` | Builds quick selection sets for FX/dynamics node types. |
 | Fancy Separator | `scripts/py-scripts/fancySeparator/fancySeparator.py` | Adds colored or custom icon separators to the active Maya shelf. |
 | Channel Box Speed | `scripts/py-scripts/helperTools/channelBoxSpeed.py` | Adds a HUD slider for channel box drag speed. |

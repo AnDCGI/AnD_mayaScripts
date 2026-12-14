@@ -1,0 +1,31 @@
+// © 2026 AnD CGI This work is licensed under a Creative Commons
+// Attribution-ShareAlike 4.0 International License.
+//
+// AnD CGI Maya Scripts Installer. Drag & drop this file on the Maya viewport, it installs the AnDCGI shelf & all the
+// tools from the folder this file is in. Keep the AnD_mayaScripts folder where it is, run this again after moving it.
+
+// Empty Procedure, Only Used To Find Where This File Is
+global proc andCGIInstallerLocation() {}
+
+global proc andCGIInstall()
+{
+    // Gets This File's Path i.e. "Mel procedure found in: C:/.../AnD_mayaScripts/install.mel"
+    string $whatIs = `whatIs andCGIInstallerLocation`;
+    string $melFile = substitute("^Mel procedure found in: ", $whatIs, "");
+    string $repoRoot = dirname(fromNativePath($melFile));
+
+    if (!`filetest -f ($repoRoot + "/scripts/AnD_mayaInstall.py")`)
+    {
+        error ("AnD CGI Installer couldn't find its scripts next to " + $melFile);
+    }
+
+    // Runs The Python Installer From The Same Folder
+    python("import sys, importlib\n"
+         + "sys.path.insert(0, r'" + $repoRoot + "/scripts')\n"
+         + "import AnD_mayaInstall\n"
+         + "importlib.reload(AnD_mayaInstall)\n"
+         + "AnD_mayaInstall.installAnDCGI(r'" + $repoRoot + "')");
+}
+
+// Maya Sources The Dropped File, So This Runs On Drop
+andCGIInstall();
