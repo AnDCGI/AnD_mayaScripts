@@ -1,6 +1,6 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Â© 2020 AnD CGI This work is licensed under a Creative Commons
+# © 2020 AnD CGI This work is licensed under a Creative Commons
 # Attribution-ShareAlike 4.0 International License.
 """
 Maya Broadcast FPS. This script is designed to work as a shelf button inside maya which will open a pop-up window with 
@@ -16,15 +16,6 @@ import maya.mel as mel  # Importing The Mel Python Wrapper Module
 
 VERSION = 1.0
 WINDOW_ID = 'SetDesiredFPS'  # Declaring Window ID
-
-cAnimationStartTime = cmds.playbackOptions(q=True, ast=True)  # Gets The Start
-cAnimationEndTime = cmds.playbackOptions(q=True, aet=True)  # Gets The End
-cMinTime = cAnimationStartTime  # Sets The Start Of The Playback Time Range
-cMaxTime = cAnimationEndTime  # Sets The End Of The Playback Time Range
-
-if cmds.window(WINDOW_ID, exists=True):  # Check To See If Window Exists
-    cmds.deleteUI(WINDOW_ID)
-
 
 def SetButtonPush(*args):
     """
@@ -70,42 +61,56 @@ def setFPS(cMinTime, cMaxTime, unit, fps):
     cmds.inViewMessage(amg=f'Changed FPS to <hl>{fps}</hl>', pos='midCenter', font="Cascadia Mono SemiBold", fade=True)
 
 
-# Creates Actual Window
-window = cmds.window(WINDOW_ID, title='Maya FPS Switch', resizeToFitChildren=True, sizeable=False, tlb=True)
+def mayaBroadcastFPSUI():
+    """
+    This function creates the FPS Switch window, the frame fields start with the current animation range.
+    """
+    if cmds.window(WINDOW_ID, exists=True):  # Check To See If Window Exists
+        cmds.deleteUI(WINDOW_ID)
 
-# Creates Layout
-cmds.frameLayout(label='Broadcast FPS Options', collapsable=False, mw=5, mh=5)
-cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont')
-cmds.columnLayout()
-cmds.optionMenu('Select_FPS', label='Select FPS')
-cmds.menuItem(label=" ")
-cmds.menuItem(label='Game 15 FPS')
-cmds.menuItem(label='Film 24 FPS')
-cmds.menuItem(label='PAL/SECAM 25 FPS')
-cmds.menuItem(label='NTSC 30 FPS')
-cmds.menuItem(label='Show 48 FPS')
-cmds.menuItem(label='PAL F 50 FPS')
-cmds.menuItem(label='NTSC F 60 FPS')
-cmds.setParent('..')
+    cAnimationStartTime = cmds.playbackOptions(q=True, ast=True)  # Gets The Start
+    cAnimationEndTime = cmds.playbackOptions(q=True, aet=True)  # Gets The End
 
-# Creates Frame Input Fields
-cmds.rowLayout(numberOfColumns=3)
-cmds.text(label='Start Frame')
-cmds.text(label='', width=5)
-cmds.intField('strtFrame', value=cAnimationStartTime)
-cmds.setParent('..')
-cmds.rowLayout(numberOfColumns=3)
-cmds.text(label='End Frame')
-cmds.text(label='', width=9)
-cmds.intField('endFrame', value=cAnimationEndTime)
-cmds.setParent('..')
+    # Creates Actual Window
+    cmds.window(WINDOW_ID, title='Maya FPS Switch', resizeToFitChildren=True, sizeable=False, tlb=True)
 
-# Creates Buttons
-cmds.rowLayout(numberOfColumns=2)
-cmds.text(label='', width=46)
-cmds.button(label='Set', command=SetButtonPush, w=100)
-cmds.setParent('..')
+    # Creates Layout
+    cmds.frameLayout(label='Broadcast FPS Options', collapsable=False, mw=5, mh=5)
+    cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont')
+    cmds.columnLayout()
+    cmds.optionMenu('Select_FPS', label='Select FPS')
+    cmds.menuItem(label=" ")
+    cmds.menuItem(label='Game 15 FPS')
+    cmds.menuItem(label='Film 24 FPS')
+    cmds.menuItem(label='PAL/SECAM 25 FPS')
+    cmds.menuItem(label='NTSC 30 FPS')
+    cmds.menuItem(label='Show 48 FPS')
+    cmds.menuItem(label='PAL F 50 FPS')
+    cmds.menuItem(label='NTSC F 60 FPS')
+    cmds.setParent('..')
 
-# Shows Window
-cmds.showWindow()
+    # Creates Frame Input Fields
+    cmds.rowLayout(numberOfColumns=3)
+    cmds.text(label='Start Frame')
+    cmds.text(label='', width=5)
+    cmds.intField('strtFrame', value=cAnimationStartTime)
+    cmds.setParent('..')
+    cmds.rowLayout(numberOfColumns=3)
+    cmds.text(label='End Frame')
+    cmds.text(label='', width=9)
+    cmds.intField('endFrame', value=cAnimationEndTime)
+    cmds.setParent('..')
 
+    # Creates Buttons
+    cmds.rowLayout(numberOfColumns=2)
+    cmds.text(label='', width=46)
+    cmds.button(label='Set', command=SetButtonPush, w=100)
+    cmds.setParent('..')
+
+    # Shows Window
+    cmds.showWindow()
+
+
+# Opens The Window From The Shelf, Skipped In Batch Mode
+if not cmds.about(batch=True):
+    mayaBroadcastFPSUI()

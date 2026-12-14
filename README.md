@@ -6,9 +6,9 @@ workflow gaps in Maya.
 
 ## Project Status
 
-This repository is in final-maintenance mode. The scripts have been refreshed
-for a final Maya 2027/Python 3 compatibility pass, but the project is no longer
-intended to receive ongoing feature work after the final archival release.
+The scripts were refreshed for Python 3 in the v1.0.1 archival release. v1.1.0
+added Super Clean and a drag & drop installer. The project gets occasional
+updates, not regular feature work.
 
 Use these tools at your own risk. Some scripts were originally written for
 specific studio pipelines and may need local configuration before they make
@@ -16,23 +16,21 @@ sense in another environment.
 
 ## Compatibility
 
-- Target: Autodesk Maya 2027 or newer Maya builds that run Python 3.
-- Older Maya/Python 2 releases are no longer a goal for this repo.
+- Autodesk Maya 2026 or newer (Python 3). Tested on Maya 2026.3.
+- Older Maya/Python 2 releases are not supported.
 - The tools use `maya.cmds` and MEL shelf commands, so they must run inside Maya.
 - A few tools depend on optional renderer features, such as Arnold `aiAOV`
   nodes.
 
 ## Install
 
-### 🔹 Auto-load Installation
-Download from the release page:  
-👉 [Download Release v1.1.0](https://github.com/AnDCGI/AnD_mayaScripts/releases/tag/v1.1.0)
-
 ### 🔹 Drag & Drop Installation
 Works on any system and with any user name.
 
-1. Download or clone this repository and put the `AnD_mayaScripts` folder
-   somewhere it can stay.
+1. Download the latest release
+   (👉 [v1.1.0](https://github.com/AnDCGI/AnD_mayaScripts/releases/tag/v1.1.0))
+   or clone this repository, and put the `AnD_mayaScripts` folder somewhere it
+   can stay.
 2. Drag `install.mel` from that folder onto the Maya viewport.
 
 The installer writes `Documents/maya/modules/andCGIScripts.mod`, which points
@@ -54,43 +52,14 @@ MAYA_MODULE_PATH=C:/path/to/AnD_mayaScripts
 ```
 
 ### 🔹 Manual Installation
-Follow the steps below.
-
-1. Keep this repository somewhere stable, for example:
-
-   ```text
-   C:/Users/<USER>/Documents/GitHub/AnD_mayaScripts
-   ```
-
-2. In Maya, open the Script Editor, switch to the Python tab, and run:
-
-   ```python
-   import os
-   import sys
-
-   repo = r"C:\Users\<USER>\Documents\GitHub\AnD_mayaScripts"
-   os.environ["AND_MAYA_REPO_ROOT"] = repo
-   sys.path.insert(0, repo + r"\scripts")
-
-   import userSetup
-   userSetup.load()
-   ```
-
-3. Maya should load the `AnDCGI` shelf from `prefs/shelf/shelf_AnDCGI.mel`.
-
-For automatic loading on every Maya start, create or edit this file:
-
-```text
-~/Documents/maya/2027/scripts/userSetup.py
-```
-
-and put this bootstrap in it:
+Without a module, run this in the Script Editor's Python tab. Change `repo` to
+where the folder is:
 
 ```python
 import os
 import sys
 
-repo = r"C:\Users\<USER>\Documents\GitHub\AnD_mayaScripts"
+repo = r"C:\path\to\AnD_mayaScripts"
 os.environ["AND_MAYA_REPO_ROOT"] = repo
 sys.path.insert(0, repo + r"\scripts")
 
@@ -98,9 +67,9 @@ import userSetup
 userSetup.load()
 ```
 
-The startup loader adds the nested `scripts/py-scripts` folders to `sys.path`
-and adds the repository `icons` folder to Maya's icon lookup path.
-Replace `<USER>` with your Windows account name in the examples above.
+It adds the tool folders and icons, then loads the `AnDCGI` shelf. To load it on
+every Maya start, put the same lines in
+`Documents/maya/<version>/scripts/userSetup.py`.
 
 ## Optional Configuration
 
@@ -124,7 +93,7 @@ Use `config.sample.json` as a starting point. Environment variables with the
 | Channel Copy/Paste | `scripts/py-scripts/channelCopyPaste/hfCopyPaste.py` | Copies highlighted channel box values and pastes them onto selected objects. |
 | Clean Namespace | `scripts/py-scripts/cleanNameSpace/cleanNameSpace.py` | Merges non-default namespaces back to root. |
 | Clean Unknown Plugins | `scripts/py-scripts/cleanUnknwonPlugins/cleanUnknwonPlugins.py` | Removes unknown nodes, unknown plugins, and `_UNKNOWN_REF_NODE_`. |
-| Super Clean | `scripts/py-scripts/mayaFileSanitize/superClean.py` | One window to clean a scene: name spaces, unknown plugins, reference import, Arnold AOVs (disable/delete), display and render layers, materials, textures, utilities, lights, unused nodes, empty transforms, and a basic shader. Uses the Clean Namespace, Clean Unknown Plugins, and Arnold AOV scripts above. Only name spaces and unknown plugins are on by default; the other options ask first, and a run undoes in one step. |
+| Super Clean | `scripts/py-scripts/mayaFileSanitize/superClean.py` | One window to clean up a scene: name spaces, unknown plugins, references, AOVs, layers, materials, lights, empty transforms, and more. Calls Clean Namespace, Clean Unknown Plugins and the Arnold AOV scripts. Destructive options ask first; a run undoes in one step. |
 | Dynamics Quick Selection Set | `scripts/py-scripts/dynamicsQuickSelectionSet/dynamicsQuickSelectionSet.py` | Builds quick selection sets for FX/dynamics node types. |
 | Fancy Separator | `scripts/py-scripts/fancySeparator/fancySeparator.py` | Adds colored or custom icon separators to the active Maya shelf. |
 | Channel Box Speed | `scripts/py-scripts/helperTools/channelBoxSpeed.py` | Adds a HUD slider for channel box drag speed. |
@@ -148,13 +117,12 @@ Post Render MEL = python("import RTCatClark;RTCatClark.pstCatClark()")
 
 ## Known Limitations
 
-- These are shelf scripts, not a packaged Maya module.
-- Some tools operate directly on the open scene and are intentionally
-  destructive, such as namespace cleanup and unknown plugin cleanup.
-- The shelf preserves legacy module names and folder names, including historical
-  typos, to avoid breaking launch commands.
-- Compatibility has been checked statically outside Maya, but final behavior
-  should be tested inside Maya before publishing the archive release.
+- Some tools change the open scene directly and are intentionally
+  destructive, such as Super Clean, namespace cleanup and unknown plugin
+  cleanup. Save first.
+- Folder and file names keep their historical typos (`cleanUnknwonPlugins`,
+  `mutiple-choise.png`) so existing shelf buttons keep working.
+- The Reference Checker's Find/Replace mode is not implemented yet.
 
 ## License
 

@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+- Restyled every script to the original AnD CGI style: license header,
+  docstring, camelCase names, Title Case comments. Fixed broken `Â©` headers,
+  byte order marks, and mixed tabs.
+- Restored credits that were lost: Channel Copy/Paste (Toadstorm Nerdblog) and
+  Rivet (Python port of Michael Bazhutkin's `rivet.mel`).
+- Renamed functions: `AnD_mayaCommon` helpers are camelCase,
+  `batchRenderScript.addSceneToBatch()` and
+  `mayaSceneScaleChange.scaleScene()`; the shelf buttons were updated.
+- Window tools (DQSS, FPS, Fancy Separator, Reference Checker, Channel Box
+  Speed) build their window in a function and skip it in batch mode.
+  `mayaSaveScene` and `aiMatte` only run when executed directly.
+- Fixed: Save Scene named the second save `_v001_v001` instead of `_v002`.
+- Fixed: clicking a Fancy Separator ran a MEL procedure that doesn't exist; it
+  now reopens the separator window.
+- Fixed: the Reference Checker wrote `error.log` into Maya's working folder,
+  crashed when a folder dialog was cancelled, and could write both PASS and
+  FAIL for one file.
+- Fixed: Render-Time Catmull-Clark failed on meshes in a name space.
+- Removed the old `cleanUnwantedData.py` window (replaced by Super Clean),
+  the unused `scripts/__init__.py` and `scripts/mel-scripts` placeholder, and
+  the personal credit line in the Reference Checker. `userSetup.py` now carries
+  the repo's CC BY-SA header instead of an MIT line.
+- Channel Copy now stops with a message when no channel is highlighted, instead
+  of clearing the clipboard. The clipboard file is JSON instead of pickle.
+
 ## v1.1.0 - 2026-12-15
 
 - Added Super Clean (`mayaFileSanitize/superClean.py`), the 2021 Super Clean

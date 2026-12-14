@@ -1,68 +1,75 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Append the current Maya scene to a daily batch render script.
-
-Optional configuration keys in ``~/Documents/AnD_mayaScripts/config.json``:
-
-``batch_render_output_dir``
-    Directory where the generated ``.bat`` files are written.
-``batch_render_frames_dir``
-    Override render output directory passed to ``Render.exe -rd``.
-``render_executable``
-    Full path to ``Render.exe``. Defaults to ``Render`` on PATH.
+# © 2020 AnD CGI This work is licensed under a Creative Commons
+# Attribution-ShareAlike 4.0 International License.
 """
+The Batch Render Script. Designed to work as a shelf button inside Maya, the purpose is to work on as many shots as
+possible in a shift. After one shot is done, click on the shelf button, it adds the scene to an auto generated batch
+file, so at the end of the shift the artist can run the batch file & all added shots render one after another.
 
-from __future__ import annotations
+Make sure the render settings, including the render camera, are set & the scene is saved before adding it.
+
+Optional settings in ~/Documents/AnD_mayaScripts/config.json:
+    batch_render_output_dir : Folder where the .bat files are written
+    batch_render_frames_dir : Render output folder passed to Render.exe -rd, defaults to a render folder next to the scene
+    render_executable       : Full path of Render.exe, defaults to Render on PATH
+"""
 
 import getpass
 from pathlib import Path
 
-import maya.cmds as cmds
+import maya.cmds as cmds  # Importing The Main Maya Python Module
 
-from AnD_mayaCommon import config_value, ensure_directory, maya_user_dir
+from AnD_mayaCommon import ensureDirectory, getConfigValue, getUserFolder
 
 
-def _quoted(path) -> str:
+# Wraps A Path In Quotes With Windows Slashes For The Batch File
+def getQuoted(path):
     return '"{}"'.format(str(path).replace("/", "\\"))
 
 
-def _batch_file_path() -> Path:
-    output_dir = config_value("batch_render_output_dir", str(maya_user_dir() / "batch_render"))
-    output_dir = ensure_directory(output_dir)
+def getBatchFilePath():
+    """
+    This function gets today's batch file i.e. 15-12-2026_DT.bat, the user's initials keep artists apart.
+
+    :return: Path of the batch file
+    """
+    outputDir = getConfigValue("batch_render_output_dir", str(getUserFolder() / "batch_render"))
+    outputDir = ensureDirectory(outputDir)
     user = getpass.getuser().upper()
-    user_tag = (user[0:1] + user[-1:]) if user else "AN"
-    file_name = "{}_{}.bat".format(cmds.date(format="DD-MM-YYYY"), user_tag)
-    return output_dir / file_name
+    userTag = (user[0:1] + user[-1:]) if user else "AN"
+    fileName = "{}_{}.bat".format(cmds.date(format="DD-MM-YYYY"), userTag)
+    return outputDir / fileName
 
 
-def _render_output_dir(scene_path: Path) -> str:
-    configured = config_value("batch_render_frames_dir")
+def getRenderOutputDir(scenePath):
+    configured = getConfigValue("batch_render_frames_dir")
     if configured:
-        return _quoted(configured)
-    return _quoted(scene_path.parent / "render")
+        return getQuoted(configured)
+    return getQuoted(scenePath.parent / "render")
 
 
-def add_current_scene_to_batch():
-    scene_name = cmds.file(query=True, sceneName=True)
-    if not scene_name:
+def addSceneToBatch():
+    """
+    This function adds a render command for the open scene to today's batch file.
+
+    :return: Path of the batch file
+    """
+    sceneName = cmds.file(query=True, sceneName=True)
+    if not sceneName:
         cmds.error("Save the current scene before adding it to a batch render.")
         return
 
-    scene_path = Path(scene_name)
-    render_executable = config_value("render_executable", "Render")
-    command = "{} -r file -rd {} {}".format(
-        _quoted(render_executable),
-        _render_output_dir(scene_path),
-        _quoted(scene_path),
-    )
+    scenePath = Path(sceneName)
+    renderExecutable = getConfigValue("render_executable", "Render")
+    command = "{} -r file -rd {} {}".format(getQuoted(renderExecutable), getRenderOutputDir(scenePath),
+                                           getQuoted(scenePath))
 
-    batch_path = _batch_file_path()
-    with batch_path.open("a", encoding="utf-8") as handle:
+    batchPath = getBatchFilePath()
+    with batchPath.open("a", encoding="utf-8") as handle:
         handle.write(command + "\n")
 
-    cmds.inViewMessage(
-        amg="Added scene to batch render script",
-        pos="midCenter",
-        fade=True,
-    )
-    print("Batch render command appended to {}".format(batch_path))
+    cmds.inViewMessage(amg="Added scene to batch render script", pos="midCenter", font="Cascadia Mono SemiBold",
+                       fade=True)
+    print("Batch render command appended to {}".format(batchPath))
+    return batchPath

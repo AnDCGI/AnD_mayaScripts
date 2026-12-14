@@ -25,7 +25,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -imageOverlayLabel "OS" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
@@ -60,7 +59,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -imageOverlayLabel "SS" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
@@ -95,7 +93,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -imageOverlayLabel "SSA" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
@@ -130,7 +127,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -imageOverlayLabel "CR" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
@@ -165,7 +161,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -imageOverlayLabel "FNS" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
@@ -213,7 +208,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "decision-tree.png" 
@@ -247,7 +241,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "link-edit.png" 
@@ -281,7 +274,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "spreadsheet-open.png" 
@@ -315,7 +307,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "bar-chart.png" 
@@ -362,7 +353,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "coding-pane.png" 
@@ -409,7 +399,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "riveter-null.png" 
@@ -443,7 +432,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "desktop-computer.png" 
@@ -477,7 +465,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "mutiple-choise.png" 
@@ -511,7 +498,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "clean-files.png" 
@@ -545,7 +531,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "batch-render.png" 
@@ -553,7 +538,7 @@ global proc shelf_AnDCGI () {
         -style "iconOnly" 
         -marginWidth 0
         -marginHeight 1
-        -command "import importlib\nimport batchRenderScript\nbatchRenderScript = importlib.reload(batchRenderScript)\nbatchRenderScript.add_current_scene_to_batch()" 
+        -command "import importlib\nimport batchRenderScript\nbatchRenderScript = importlib.reload(batchRenderScript)\nbatchRenderScript.addSceneToBatch()" 
         -sourceType "python" 
         -commandRepeatable 1
         -flat 1
@@ -579,7 +564,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0 0 0 
         -overlayLabelBackColor 0.329875 0.468169 0.725 0.8 
         -image "selection-scale" 
@@ -587,7 +571,7 @@ global proc shelf_AnDCGI () {
         -style "iconOnly" 
         -marginWidth 0
         -marginHeight 1
-        -command "import importlib\nimport mayaSceneScaleChange\nmayaSceneScaleChange = importlib.reload(mayaSceneScaleChange)\nmayaSceneScaleChange.scale_scene()" 
+        -command "import importlib\nimport mayaSceneScaleChange\nmayaSceneScaleChange = importlib.reload(mayaSceneScaleChange)\nmayaSceneScaleChange.scaleScene()" 
         -sourceType "python" 
         -commandRepeatable 1
         -flat 1
@@ -613,7 +597,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "reference-find.png" 
@@ -660,7 +643,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "channel-copy.png" 
@@ -694,7 +676,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "channel-paste.png" 
@@ -741,7 +722,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "separator.png" 
@@ -775,7 +755,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "Octocat.png" 
@@ -809,7 +788,6 @@ global proc shelf_AnDCGI () {
         -flipX 0
         -flipY 0
         -useAlpha 1
-        -font "plainLabelFont" 
         -overlayLabelColor 0.8 0.8 0.8 
         -overlayLabelBackColor 0 0 0 0.5 
         -image "gumroad-button.png" 
