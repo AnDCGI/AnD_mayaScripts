@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New Playblast tool and shelf button: a movie of the playback range next to
+  the scene (WebM on Windows, H.264 where QuickTime is available), with an
+  optional review HUD. Maya's own HUDs are hidden during the playblast and
+  restored after. Built from two 2021 AnD CGI playblast scripts.
 - Restyled every script to the original AnD CGI style: license header,
   docstring, camelCase names, Title Case comments. Fixed broken `Â©` headers,
   byte order marks, and mixed tabs.

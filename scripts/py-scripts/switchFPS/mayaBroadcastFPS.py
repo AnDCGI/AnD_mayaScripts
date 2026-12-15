@@ -16,6 +16,10 @@ import maya.mel as mel  # Importing The Mel Python Wrapper Module
 
 VERSION = 1.0
 WINDOW_ID = 'SetDesiredFPS'  # Declaring Window ID
+UI_WIDTH = 260
+LABEL_WIDTH = 90
+FPS_LIST = [' ', 'Game 15 FPS', 'Film 24 FPS', 'PAL/SECAM 25 FPS', 'NTSC 30 FPS', 'Show 48 FPS', 'PAL F 50 FPS',
+            'NTSC F 60 FPS']
 
 def SetButtonPush(*args):
     """
@@ -61,54 +65,72 @@ def setFPS(cMinTime, cMaxTime, unit, fps):
     cmds.inViewMessage(amg=f'Changed FPS to <hl>{fps}</hl>', pos='midCenter', font="Cascadia Mono SemiBold", fade=True)
 
 
+def createLabelRow(label):
+    """
+    This function starts a row with a label on the left, the control made next fills the rest of the row.
+
+    :param label: Gets the label text
+    """
+    cmds.rowLayout(numberOfColumns=2, columnWidth2=(LABEL_WIDTH, UI_WIDTH - LABEL_WIDTH),
+                   columnAttach=[(1, 'left', 10), (2, 'both', 10)])
+    cmds.text(label=label)
+
+
+# Defines Close Button Action
+def CloseButtonPush(*args):
+    if cmds.window(WINDOW_ID, exists=True):
+        cmds.deleteUI(WINDOW_ID, window=True)
+
+
 def mayaBroadcastFPSUI():
     """
     This function creates the FPS Switch window, the frame fields start with the current animation range.
     """
-    if cmds.window(WINDOW_ID, exists=True):  # Check To See If Window Exists
-        cmds.deleteUI(WINDOW_ID)
+    CloseButtonPush()  # Check To See If Window Exists
+
+    # Maya Remembers The Old Window Size, So It's Removed
+    if cmds.windowPref(WINDOW_ID, exists=True):
+        cmds.windowPref(WINDOW_ID, remove=True)
 
     cAnimationStartTime = cmds.playbackOptions(q=True, ast=True)  # Gets The Start
     cAnimationEndTime = cmds.playbackOptions(q=True, aet=True)  # Gets The End
 
     # Creates Actual Window
-    cmds.window(WINDOW_ID, title='Maya FPS Switch', resizeToFitChildren=True, sizeable=False, tlb=True)
+    window = cmds.window(WINDOW_ID, title='Maya FPS Switch', resizeToFitChildren=True, sizeable=False, tlb=True)
 
     # Creates Layout
     cmds.frameLayout(label='Broadcast FPS Options', collapsable=False, mw=5, mh=5)
-    cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont')
-    cmds.columnLayout()
-    cmds.optionMenu('Select_FPS', label='Select FPS')
-    cmds.menuItem(label=" ")
-    cmds.menuItem(label='Game 15 FPS')
-    cmds.menuItem(label='Film 24 FPS')
-    cmds.menuItem(label='PAL/SECAM 25 FPS')
-    cmds.menuItem(label='NTSC 30 FPS')
-    cmds.menuItem(label='Show 48 FPS')
-    cmds.menuItem(label='PAL F 50 FPS')
-    cmds.menuItem(label='NTSC F 60 FPS')
+    cmds.columnLayout(width=UI_WIDTH, columnWidth=UI_WIDTH, columnAlign='center', rowSpacing=4)
+    cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont', width=UI_WIDTH, align='center')
+    cmds.separator(h=5, width=UI_WIDTH, style='in')
+
+    # FPS Menu, The Empty First Item Makes Sure A Rate Is Picked
+    createLabelRow('Select FPS')
+    cmds.optionMenu('Select_FPS', width=UI_WIDTH - LABEL_WIDTH - 20)
+    for item in FPS_LIST:
+        cmds.menuItem(label=item)
     cmds.setParent('..')
 
     # Creates Frame Input Fields
-    cmds.rowLayout(numberOfColumns=3)
-    cmds.text(label='Start Frame')
-    cmds.text(label='', width=5)
+    createLabelRow('Start Frame')
     cmds.intField('strtFrame', value=cAnimationStartTime)
     cmds.setParent('..')
-    cmds.rowLayout(numberOfColumns=3)
-    cmds.text(label='End Frame')
-    cmds.text(label='', width=9)
+    createLabelRow('End Frame')
     cmds.intField('endFrame', value=cAnimationEndTime)
     cmds.setParent('..')
+    cmds.separator(h=5, width=UI_WIDTH)
 
-    # Creates Buttons
-    cmds.rowLayout(numberOfColumns=2)
-    cmds.text(label='', width=46)
-    cmds.button(label='Set', command=SetButtonPush, w=100)
+    # Creates Buttons, Two Equal Columns
+    halfWidth = UI_WIDTH // 2
+    cmds.rowLayout(numberOfColumns=2, columnWidth2=(halfWidth, halfWidth),
+                   columnAttach2=('both', 'both'), columnOffset2=(2, 2))
+    cmds.button(label='Set', command=SetButtonPush)
+    cmds.button(label='Close', command=CloseButtonPush)
+    cmds.setParent('..')
     cmds.setParent('..')
 
     # Shows Window
-    cmds.showWindow()
+    cmds.showWindow(window)
 
 
 # Opens The Window From The Shelf, Skipped In Batch Mode

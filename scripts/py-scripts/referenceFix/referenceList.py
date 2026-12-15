@@ -103,7 +103,7 @@ def RunButtonPush(*args):
         # Builds The List Of Maya ASCII Files To Check
         fp = FindMayaFiles(filesDir)
 
-        # Option 1 Opens Each File In Maya, It's Slower But Reads References Exactly As Maya Does It is slower but understands references exactly as Maya does.
+        # Option 1 Opens Each File In Maya, It's Slower But Reads References Exactly As Maya Does
         if currentValue == 1:
             promptValue = cmds.file(q=True, prompt=True)  # Warning Or PopUp Message Option
             cmds.file(prompt=False)  # Warning Or PopUp Message Off
@@ -192,12 +192,14 @@ def referenceListUI():
     cmds.rowColumnLayout(numberOfColumns=3, columnAttach=(1, 'both', 0), columnWidth=[(1, 100), (2, 250), (3, 25)])
     cmds.text(label='Files Directory', font='boldLabelFont')
     cmds.textFieldGrp('Path_Text', width=100, placeholderText='Paste Maya Files Directory Here', text='')
-    cmds.iconTextButton(style='iconOnly', image1='loadPreset.xpm', label='loadPreset', command=LoadMayaFilesDir)
+    cmds.iconTextButton(style='iconOnly', image1='fileOpen.png', label='Browse',
+                        annotation='Pick the Maya files folder', command=LoadMayaFilesDir)
     cmds.setParent('..')
     cmds.rowColumnLayout(numberOfColumns=3, columnAttach=(1, 'both', 0), columnWidth=[(1, 100), (2, 250), (3, 25)])
     cmds.text(label='Reference Root', font='boldLabelFont')
     cmds.textFieldGrp('Ref_Text', width=100, placeholderText='Paste Reference Root Path Here', text='')
-    cmds.iconTextButton(style='iconOnly', image1='fileOpen.xpm', label='fileOpen', command=ReferenceFilesDir)
+    cmds.iconTextButton(style='iconOnly', image1='fileOpen.png', label='Browse',
+                        annotation='Pick the reference root folder', command=ReferenceFilesDir)
     cmds.setParent('..')
     cmds.rowLayout(numberOfColumns=4)
     cmds.text(label='', width=25)

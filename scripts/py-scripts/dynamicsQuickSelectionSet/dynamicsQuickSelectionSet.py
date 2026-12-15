@@ -14,6 +14,11 @@ import maya.cmds as cmds  # Importing The Main Maya Python Module
 
 VERSION = 1.0
 WINDOW_ID = 'QSSCreate'  # Declaring Window ID
+UI_WIDTH = 260
+LABEL_WIDTH = 90
+OBJECT_TYPES = [' ', 'Fluid Emitter', 'nParticle/Particle Emitter', 'Fluid Container', 'nRigid', 'nCloth',
+                'nParticle', 'Rigid Body', 'Legacy Particle', 'Dynamic Constraint', 'Rigid Constraint',
+                'Anim Constraint', 'Force Field', 'Nucleus']
 
 # Defines Create Button Action
 def CreateButtonPush(*args):
@@ -107,42 +112,55 @@ def DoneButtonPush(*args):
         cmds.deleteUI(WINDOW_ID, window=True)
 
 
+def createLabelRow(label):
+    """
+    This function starts a row with a label on the left, the control made next fills the rest of the row.
+
+    :param label: Gets the label text
+    """
+    cmds.rowLayout(numberOfColumns=2, columnWidth2=(LABEL_WIDTH, UI_WIDTH - LABEL_WIDTH),
+                   columnAttach=[(1, 'left', 10), (2, 'both', 10)])
+    cmds.text(label=label)
+
+
 def dynamicsQuickSelectionSetUI():
     """
-    This function creates the Dynamics Quick Selection Set window.
+    This function creates the Dynamics Quick Selection Set window, every row has the same width so it stays centered.
     """
     DoneButtonPush()  # Check To See If Window Exists
 
+    # Maya Remembers The Old Window Size, So It's Removed
+    if cmds.windowPref(WINDOW_ID, exists=True):
+        cmds.windowPref(WINDOW_ID, remove=True)
+
     # Creates Actual Window GUI
-    cmds.window(WINDOW_ID, title='FX Quick Selection Set', resizeToFitChildren=True, sizeable=False, tlb=True)
+    window = cmds.window(WINDOW_ID, title='FX Quick Selection Set', resizeToFitChildren=True, sizeable=False, tlb=True)
 
     # Creates Layout
     cmds.frameLayout(label='Dynamics Quick Selection Set Options', collapsable=False, mw=5, mh=5)
-    cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont')
-    cmds.columnLayout()
-    cmds.optionMenu('Object_Type', label='Object Type')
-    cmds.menuItem(label=" ")
-    cmds.menuItem(label='Fluid Emitter')
-    cmds.menuItem(label='nParticle/Particle Emitter')
-    cmds.menuItem(label='Fluid Container')
-    cmds.menuItem(label='nRigid')
-    cmds.menuItem(label='nCloth')
-    cmds.menuItem(label='nParticle')
-    cmds.menuItem(label='Rigid Body')
-    cmds.menuItem(label='Legacy Particle')
-    cmds.menuItem(label='Dynamic Constraint')
-    cmds.menuItem(label='Rigid Constraint')
-    cmds.menuItem(label='Anim Constraint')
-    cmds.menuItem(label='Force Field')
-    cmds.menuItem(label='Nucleus')
+    cmds.columnLayout(width=UI_WIDTH, columnWidth=UI_WIDTH, columnAlign='center', rowSpacing=4)
+    cmds.text(label='AnD CGI CC BY-SA 4.0', font='smallPlainLabelFont', width=UI_WIDTH, align='center')
+    cmds.separator(h=5, width=UI_WIDTH, style='in')
 
-    # Creates Buttons
-    cmds.rowLayout(numberOfColumns=2, columnWidth2=(117, 117), columnAttach=[(1, 'both', 0), (2, 'both', 0)])
+    # Object Type Menu, The Empty First Item Makes Sure A Type Is Picked
+    createLabelRow('Object Type')
+    cmds.optionMenu('Object_Type', width=UI_WIDTH - LABEL_WIDTH - 20)
+    for item in OBJECT_TYPES:
+        cmds.menuItem(label=item)
+    cmds.setParent('..')
+    cmds.separator(h=5, width=UI_WIDTH)
+
+    # Creates Buttons, Two Equal Columns
+    halfWidth = UI_WIDTH // 2
+    cmds.rowLayout(numberOfColumns=2, columnWidth2=(halfWidth, halfWidth),
+                   columnAttach2=('both', 'both'), columnOffset2=(2, 2))
     cmds.button(label='Create', command=CreateButtonPush)
     cmds.button(label='Done', command=DoneButtonPush)
+    cmds.setParent('..')
+    cmds.setParent('..')
 
     # Shows Window
-    cmds.showWindow()
+    cmds.showWindow(window)
 
 
 # Opens The Window From The Shelf, Skipped In Batch Mode

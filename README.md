@@ -98,6 +98,7 @@ Use `config.sample.json` as a starting point. Environment variables with the
 | Fancy Separator | `scripts/py-scripts/fancySeparator/fancySeparator.py` | Adds colored or custom icon separators to the active Maya shelf. |
 | Channel Box Speed | `scripts/py-scripts/helperTools/channelBoxSpeed.py` | Adds a HUD slider for channel box drag speed. |
 | Batch Render Script | `scripts/py-scripts/mayaBatchRenderScript/batchRenderScript.py` | Appends the current scene to a daily batch render `.bat` file. |
+| Playblast | `scripts/py-scripts/mayaPlayblast/mayaPlayblast.py` | Playblasts the playback range to a movie next to the scene, with an optional review HUD (scene, status & version, artist, date, camera, frame, timecode). |
 | Save Scene | `scripts/py-scripts/mayaSaveScene/mayaSaveScene.py` | Saves a versioned Maya ASCII scene using configurable paths. |
 | Scene Scale | `scripts/py-scripts/mayaSceneScale/mayaSceneScaleChange.py` | Parents scene assemblies under a `sceneScale` locator with a global scale attribute. |
 | Reference Checker | `scripts/py-scripts/referenceFix/referenceList.py` | Scans Maya ASCII files for references outside the expected root. |
